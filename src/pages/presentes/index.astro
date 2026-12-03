@@ -18,7 +18,7 @@ const paginas = presentesComProdutos(todos).map(p => {
 });
 const jsonLd = { '@context': 'https://schema.org', ...trilhaJsonLd(LOJA.url, [{ nome: 'Presentes', caminho: '/presentes' }]) };
 ---
-<Base titulo="Ideias de presente geek: amigo secreto, Natal e família" descricao="Ideias de presente geek por faixa de preço e ocasião: amigo secreto até R$ 30 e R$ 50, presentes de Natal e jogos para a família." atual="presentes" jsonLd={jsonLd}>
+<Base titulo="Ideias de presente geek: amigo secreto, Natal e família" descricao="Ideias de presente geek por faixa de preço e ocasião: amigo secreto até R$ 30 e R$ 50, presentes de Natal e jogos para a família." atual="presentes" jsonLd={jsonLd} imagem={`${LOJA.url}/img/og/presentes-de-natal.jpg`}>
   <section class="recipiente presentes">
     <h1>Ideias de presente</h1>
     <p class="nota">Escolha pela ocasião ou pelo quanto quer gastar.</p>

@@ -12,6 +12,7 @@ import { naFaixa } from '../lib/listagem';
 import { escolherDestaques, sementeDoPeriodo } from '../lib/vitrine';
 import { precoBRL, slugificar } from '../lib/formato';
 import { AVALIACOES, RESUMO_AVALIACOES } from '../lib/avaliacoes';
+import { emCampanhaDeNatal } from '../lib/natal';
 
 const env = envDe(Astro);
 let produtos: ProdutoResumo[] = [];
@@ -43,6 +44,8 @@ const cardsHeroi = [dino, ninja].filter((p): p is ProdutoResumo => !!p && fotosD
 const fotosNatal = fotosDe(natal, 3);
 const fotosCartas = cartas.flatMap(p => fotosDe(p, 1)).slice(0, 3);
 const menorNatal = natal ? natal.preco_a_partir : 0;
+// Na campanha, o slide de Natal vira o primeiro e leva às páginas de presente (src/lib/natal.ts).
+const campanhaNatal = emCampanhaDeNatal() && !!natal && fotosNatal.length >= 2;
 
 // Categorias com foto e contagem.
 const fundos = ['creme', 'noite', 'abobora', 'cinza', 'aura'];
@@ -91,6 +94,22 @@ const jsonLd = {
 >
   <div class="recipiente topo-home">
     <Carrossel rotulo="Destaques da Geek Aura">
+      {campanhaNatal && (
+        <div class="slide slide-creme slide-natal">
+          <div class="s-texto">
+            <p class="s-sobre s-entra">Natal na Geek Aura</p>
+            <h2 class="s-titulo s-entra" style="--d:1">Presentes de Natal e amigo secreto</h2>
+            <p class="s-sub s-entra" style="--d:2">Micro blocos, kits de montar e jogos para a família. Tem presente a partir de {precoBRL(menorNatal)}.</p>
+            <div class="s-acoes s-entra" style="--d:3">
+              <a class="botao botao-escuro" href="/presentes/presentes-de-natal">Ver presentes de Natal</a>
+              <a class="botao botao-branco" href="/presentes/amigo-secreto-ate-30">Amigo secreto até R$ 30</a>
+            </div>
+          </div>
+          <div class="s-arte arte-mosaico" aria-hidden="true">
+            {fotosNatal.map((f, i) => <span class:list={['peca', `peca-${i + 1}`, 'flutua', { atraso: i % 2 === 1 }]} style={`--giro:${[-4, 3, -2][i]}deg`}><img src={f} alt="" width="220" height="220" referrerpolicy="no-referrer" /></span>)}
+          </div>
+        </div>
+      )}
       <div class="slide slide-abobora">
         <div class="s-texto">
           <p class="s-sobre s-entra">Loja oficial Geek Aura</p>
@@ -141,7 +160,7 @@ const jsonLd = {
         </div>
       )}
 
-      {natal && fotosNatal.length >= 2 && (
+      {!campanhaNatal && natal && fotosNatal.length >= 2 && (
         <div class="slide slide-creme">
           <div class="s-texto">
             <p class="s-sobre s-entra">Coleção de Natal</p>
@@ -337,6 +356,8 @@ const jsonLd = {
   @media (min-width: 900px) { .mini-card { display: flex; } }
   .slide-noite { background: var(--noite); color: var(--branco); }
   .slide-creme { background: var(--creme); color: var(--noite); }
+  .slide-natal { background: radial-gradient(circle at 78% 45%, rgba(255, 214, 160, .7), rgba(255, 214, 160, 0) 45%), radial-gradient(rgba(196, 60, 40, .08) 2px, transparent 2.5px) 0 0 / 22px 22px, linear-gradient(135deg, #FFF4E6, #FFE7CC); }
+  .slide-natal .botao-branco { box-shadow: inset 0 0 0 1.5px var(--noite); }
   .slide-aura { background: #2B1D5C; color: var(--branco); }
   .s-texto { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 22px 18px 4px; }
   @media (min-width: 900px) { .s-texto { padding: 30px 24px 48px 56px; gap: 14px; } }

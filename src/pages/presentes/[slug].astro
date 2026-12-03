@@ -19,7 +19,7 @@ const jsonLd = {
 };
 const outras = PRESENTES.filter(p => p.slug !== pagina.slug);
 ---
-<Base titulo={pagina.titulo} descricao={pagina.descricao} atual="presentes" jsonLd={jsonLd} noindex={produtos.length === 0}>
+<Base titulo={pagina.titulo} descricao={pagina.descricao} atual="presentes" jsonLd={jsonLd} noindex={produtos.length === 0} imagem={`${LOJA.url}/img/og/${pagina.slug}.jpg`}>
   <ListaDeProdutos titulo={pagina.h1} subtitulo={`${produtos.length} ${produtos.length === 1 ? 'presente' : 'presentes'} com estoque`}
     produtos={ordenar(produtos, ordem)} ordem={ordem} vazio="Nenhum presente nesta seleção agora." sobre={pagina.texto} />
   <nav class="recipiente outras-selecoes" aria-label="Outras seleções de presente">
